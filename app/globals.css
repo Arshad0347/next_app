@@ -1,0 +1,229 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-poppins: var(--font-poppins), sans-serif;
+  --font-roboto: var(--font-roboto), sans-serif;
+  
+  --color-primary-dark: #0a1f44;
+  --color-primary-blue: #1a3b7c;
+  --color-secondary-blue: #2c5aa0;
+  --color-accent-yellow: #ffc107;
+  --color-accent-yellow-light: #ffdb70;
+  --color-accent-orange: #ff6b35;
+  --color-light-blue: #e8f0fe;
+  --color-light-gray: #f5f7fa;
+  --color-medium-gray: #e1e5eb;
+  --color-dark-gray: #6c757d;
+  --color-text-dark: #222222;
+  --color-text-light: #555555;
+  
+  --animate-slide-down: slideDown 0.3s ease;
+  --animate-fade-in: fadeIn 0.5s ease;
+  --animate-modal-fade: modalFadeIn 0.5s ease;
+  --animate-pulse-slow: pulse 2s infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  
+  @keyframes slideDown {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes modalFadeIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  
+  @keyframes pulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.7;
+      transform: scale(1.05);
+    }
+  }
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply box-border m-0 p-0;
+  }
+  
+  html {
+    @apply scroll-smooth;
+  }
+  
+  body {
+    @apply font-roboto text-text-dark bg-white text-base leading-relaxed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-poppins font-bold leading-tight mb-4;
+  }
+  
+  h1 {
+    @apply text-4xl md:text-5xl lg:text-6xl;
+  }
+  
+  h2 {
+    @apply text-3xl md:text-4xl;
+  }
+  
+  h3 {
+    @apply text-2xl md:text-3xl;
+  }
+  
+  p {
+    @apply mb-4;
+  }
+  
+  a {
+    @apply no-underline text-inherit transition-colors duration-200;
+  }
+  
+  button {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-block px-8 py-3 rounded-lg font-semibold text-center transition-all duration-300 relative overflow-hidden;
+  }
+  
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary-blue to-primary-dark text-white shadow-md hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .btn-secondary {
+    @apply border-2 border-primary-blue text-primary-blue bg-transparent hover:bg-primary-blue hover:text-white hover:-translate-y-1;
+  }
+  
+  .btn-accent {
+    @apply bg-gradient-to-br from-accent-yellow to-accent-orange text-primary-dark font-bold hover:-translate-y-1 hover:shadow-lg;
+  }
+  
+  .btn-large {
+    @apply px-10 py-4 text-lg;
+  }
+  
+  .btn-block {
+    @apply w-full block;
+  }
+  
+  .section-title {
+    @apply text-center mb-4 text-primary-dark relative inline-block;
+  }
+  
+  .section-title::after {
+    content: '';
+    @apply absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-accent-yellow to-accent-orange rounded;
+  }
+  
+  .section-subtitle {
+    @apply text-center text-text-light max-w-2xl mx-auto mb-12 text-lg;
+  }
+  
+  .highlight {
+    @apply text-accent-yellow relative inline-block;
+  }
+  
+  .highlight::after {
+    content: '';
+    @apply absolute bottom-1 left-0 w-full h-2 bg-accent-yellow/20 -z-10;
+  }
+  
+  .container {
+    @apply w-full max-w-7xl mx-auto px-4;
+  }
+  
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+  
+  ::-webkit-scrollbar-track {
+    @apply bg-light-gray;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    @apply bg-primary-blue rounded-full;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-secondary-blue;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  
+  .rotate-y-15 {
+    transform: perspective(1000px) rotateY(-15deg);
+  }
+  
+  .rotate-y-0 {
+    transform: perspective(1000px) rotateY(0deg);
+  }
+  
+  .rotate-x-5 {
+    transform: perspective(1000px) rotateX(5deg);
+  }
+  
+  .rotate-x-0 {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+  
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+  
+  .backdrop-blur-sm {
+    backdrop-filter: blur(8px);
+  }
+  
+  .backdrop-blur-md {
+    backdrop-filter: blur(12px);
+  }
+  
+  .backdrop-blur-lg {
+    backdrop-filter: blur(16px);
+  }
+  
+  .clip-path-polygon {
+    clip-path: polygon(25% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
